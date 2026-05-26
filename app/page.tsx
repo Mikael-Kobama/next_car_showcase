@@ -10,11 +10,12 @@ import {
 } from "../components";
 
 export default async function Home({ searchParams }: HomeProps) {
+  const limit = Number(searchParams.limit) || 10;
   const allCars = await fetchCars({
     manufacturer: searchParams.manufacturer || "",
-    year: searchParams.year || 2022,
+    year: searchParams.year || "2025",
     fuel: searchParams.fuel || "",
-    limit: searchParams.limit || 10,
+    limit: searchParams.limit || "10",
     model: searchParams.model || "",
   });
 
@@ -48,8 +49,8 @@ export default async function Home({ searchParams }: HomeProps) {
             </div>
 
             <ShowMore
-              pageNumber={(searchParams.limit || 10) / 10}
-              isNext={(searchParams.limit || 10) > allCars.length}
+              pageNumber={limit / 10}
+              isNext={allCars.length === limit}
             />
           </section>
         ) : (
